@@ -1,0 +1,62 @@
+# ── Phishing Email & Malware Analysis ──────────────────────────────────────
+
+# Python Virtual Environment:  
+# sudo apt install python3-full python3-venv -y
+# python3 -m venv venv
+# source venv/bin/activate
+
+# Python 3.11+  |  pip install -r requirements.txt
+# After install: playwright install chromium
+
+# ── API layer ───────────────────────────────────────────────────────────────
+fastapi==0.136.3          # REST API framework
+uvicorn==0.48.0           # ASGI server
+python-multipart==0.0.30  # multipart/form-data (file uploads)
+pydantic==2.13.4          # request/response validation
+python-dotenv==1.2.2      # .env config loading
+
+# ── Job queue ───────────────────────────────────────────────────────────────
+celery==5.6.3             # async task queue
+redis==8.0.0              # Celery broker + result backend + IOC cache
+
+# ── Database ────────────────────────────────────────────────────────────────
+sqlalchemy==2.0.50        # ORM
+alembic==1.18.4           # DB migrations
+psycopg2-binary==2.9.12   # PostgreSQL driver
+
+# ── Email parsing ───────────────────────────────────────────────────────────
+beautifulsoup4==4.14.3    # HTML body parsing / URL extraction
+lxml==6.1.1               # fast HTML/XML parser (BS4 backend)
+pyspf==2.0.14             # SPF record validation
+dkimpy==1.1.8             # DKIM signature verification
+
+# ── URL & domain analysis ───────────────────────────────────────────────────
+playwright==1.60.0        # headless browser for URL detonation
+tldextract==5.3.1         # reliable domain/TLD extraction
+httpx==0.28.1             # async HTTP client (redirect chain tracing)
+
+# ── File / attachment analysis ──────────────────────────────────────────────
+python-magic==0.4.27      # MIME type detection from file bytes
+pefile==2024.8.26         # PE (Windows executable) header parsing
+yara-python==4.5.4        # YARA rule matching on samples
+
+# ── Threat intel APIs ───────────────────────────────────────────────────────
+vt-py==0.22.0             # VirusTotal API v3 client
+aiohttp==3.13.5           # async HTTP (AbuseIPDB, URLScan, CAPE REST)
+requests==2.34.2          # sync HTTP fallback
+
+# ── IOC export ──────────────────────────────────────────────────────────────
+stix2==3.0.2              # STIX 2.1 bundle generation
+
+# ── Observability ───────────────────────────────────────────────────────────
+structlog==25.5.0         # structured JSON logging
+
+# ── Testing ─────────────────────────────────────────────────────────────────
+pytest==9.0.3             # test runner
+pytest-asyncio==1.4.0     # async test support
+
+# -- Additional --
+python-whois==0.9.4
+dnspython==2.7.0
+reportlab==4.4.2
+jinja2==3.1.6
