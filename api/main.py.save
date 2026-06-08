@@ -1,0 +1,14 @@
+# api/ma  (add/extend)
+import base64
+from fastapi import FastAPI, UploadFile, File
+from ingestion.parser import parse_raw, header_heuristics
+from ingestion.queue import save_parsed_email
+from ingestion.tasks import analyse_attachment
+from ingestion.url_tasks import analyse_url
+
+app = FastAPI()
+
+@app.post('/upload')
+async def upload_email(file: UploadFile = File(...)):
+    raw = await file.read()
+    parsed = 
