@@ -1,0 +1,15 @@
+From: "PayPal Security" <security@attacker.xyz>
+To: victim@example.com
+Subject: Action Required: Verify Your Account
+Date: Mon, 02 Jun 2026 10:00:00 +0000
+Message-ID: <test-001@attacker.xyz>
+MIME-Version: 1.0
+Authentication-Results: mx.example.com;
+  spf=fail smtp.mailfrom=attacker.xyz;
+  dkim=fail header.d=attacker.xyz;
+  dmarc=fail
+Reply-To: harvester@otherdomain.com
+Content-Type: text/plain; charset=utf-8
+
+Please verify your account immediately by clicking:
+http://attacker.xyz/login?redirect=paypal.com
